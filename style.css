@@ -1,0 +1,217 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Background Colors */
+    --bg-main: #f4f6f9;
+    /* Poore page ka light background */
+    --bg-card: #ffffff;
+    /* Main calculator container/card ka white bg */
+    --bg-calc-body: #1e252b;
+    /* Calculator body ka dark premium tone */
+    --bg-display: #eef2f5;
+    /* Screen/display ka soft light background */
+
+    /* Button Colors */
+    --btn-neutral: #e0e5e9;
+    /* Number buttons (7, 8, 9...) */
+    --btn-operator: #2c3e50;
+    /* Operator buttons (+, -, *, /) ka dark color */
+    --btn-action: #007a78;
+    /* Equal (=) button ka premium teal accent */
+    --btn-danger: #d9534f;
+    /* Clear/Backspace ke liye subtle red */
+
+    /* Text Colors */
+    --text-dark: #111111;
+    /* Main text and headings */
+    --text-light: #ffffff;
+    /* Dark buttons par text color */
+    --text-muted: #6c757d;
+    /* History ya subtitles ke liye soft gray */
+
+    /* Smooth Transitions (Bonus) */
+    --transition-smooth: all 0.3s ease;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 0 300px;
+    background-color: var(--bg-main);
+}
+
+header {
+    width: 100%;
+    padding: 20px 20px;
+}
+
+.none-decoration {
+    text-decoration: none;
+    list-style: none;
+}
+
+.flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#nav-logo {
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    letter-spacing: 1.1px;
+    font-size: 12px;
+    color: var(--text-dark);
+}
+
+#nav-links {
+    gap: 10px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+#nav-links a {
+    text-decoration: none;
+    color: black;
+}
+
+main {
+    background-color: var(--bg-card);
+    height: auto;
+    padding: 90px 185px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    border-radius: 12px;
+}
+
+.calc-container {
+    background-color: var(--bg-calc-body);
+    padding: 5px;
+    flex-direction: column;
+    border-radius: 12px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+
+}
+
+.calc-container #input-container input {
+    width: 250px;
+    height: 80px;
+    border-radius: 12px;
+    padding: 5px;
+    border: none;
+    box-shadow: rgb(204, 219, 232) 3px 3px 6px 0px inset, rgba(255, 255, 255, 0.5) -3px -3px 6px 1px inset;
+    text-align: right;
+    font-size: 40px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.calc-container #input-container input::placeholder {
+    text-align: right;
+    font-size: 40px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.calc-container #input-container input:focus {
+    border: none;
+    outline: none;
+}
+
+.grid {
+    display: grid;
+}
+
+#btn-container {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    padding: 20px 0;
+}
+
+#btn-container .btn {
+    width: 40px;
+    height: 40px;
+    padding: 5px;
+    border-radius: 15px;
+    border: none;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+#btn-container .btn:active {
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 30px 60px -12px inset, rgba(0, 0, 0, 0.3) 0px 18px 36px -18px inset;
+}
+
+.btn.clear-btn {
+    background-color: var(--btn-action) !important;
+    color: white;
+}
+
+/* 📱 Mobile & Tablet Precision Responsive Styles */
+@media (max-width: 1024px) {
+    body {
+        padding: 0 20px;
+    }
+
+    main {
+        padding: 40px 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 0 10px;
+    }
+
+    #nav-links {
+        display: none;
+        /* Mobile par links gayab clear look */
+    }
+
+    main {
+        padding: 30px 15px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .calc-container {
+        width: 100%;
+        max-width: 340px;
+        /* Mobile par card ek range mein locked rahega */
+        padding: 20px;
+        /* Buttons ko aaram se saas lene ke liye padding */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .calc-container #input-container {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .calc-container #input-container input {
+        width: 100%;
+        /* Screen layout full width stretch ho jayega */
+        height: 70px;
+    }
+
+    #btn-container {
+        width: 100%;
+        /* Grid mobile screen ke hisab se poora box banayega */
+        padding: 15px 0 0 0;
+        justify-items: center;
+        /* Buttons columns ke center mein rahenge */
+    }
+
+    #btn-container .btn {
+        width: 100%;
+        /* Buttons responsive grids boxes ke sath stretch honge */
+        max-width: 60px;
+        /* Touch target perfect bada karne ke liye */
+        height: 60px;
+        font-size: 20px;
+    }
+}

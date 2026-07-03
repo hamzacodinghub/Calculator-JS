@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator JS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="flex">
+    <header>
+        <nav>
+            <ul class="flex none-decoration">
+                <li id="nav-logo">
+                    <h1>CALCULATOR</h1>
+                </li>
+                <ul id="nav-links" class="flex none-decoration">
+                    <li><a href="#">FEATURES</a></li>
+                    <li><a href="#">USE CASES</a></li>
+                    <li><a href="#">ABOUT</a></li>
+                </ul>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div class="calc-container flex">
+            <div id="input-container">
+                <input id="calc-display" type="text" readonly placeholder="0">
+            </div>
+            <div id="btn-container" class="grid">
+
+                <button class="btn operator clear-btn">C</button>
+                <button class="btn operator">/</button>
+                <button class="btn operator">*</button>
+                <button class="btn operator">-</button>
+
+                <button class="btn">7</button>
+                <button class="btn">8</button>
+                <button class="btn">9</button>
+                <button class="btn operator">+</button>
+
+                <button class="btn">4</button>
+                <button class="btn">5</button>
+                <button class="btn">6</button>
+                <button class="btn equal-btn">=</button>
+
+                <button class="btn">1</button>
+                <button class="btn">2</button>
+                <button class="btn">3</button>
+                <button class="btn">0</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
